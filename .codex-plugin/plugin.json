@@ -1,0 +1,43 @@
+{
+  "name": "isaac-sim-asset-healer",
+  "version": "1.0.0",
+  "description": "Generates Isaac Sim 5.1 Script Editor snippets for offline, data-driven scene reconstruction and asset placement.",
+  "author": {
+    "name": "iy",
+    "email": "",
+    "url": ""
+  },
+  "homepage": "",
+  "repository": "",
+  "license": "MIT",
+  "keywords": [
+    "isaac-sim",
+    "robotics",
+    "usd",
+    "script-editor",
+    "asset-placement"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Isaac Sim Asset Healer",
+    "shortDescription": "Build clean Script Editor snippets for Isaac Sim scene reconstruction.",
+    "longDescription": "A local Codex plugin for turning floor plans, asset inventories, and placement requirements into safe Isaac Sim 5.1 Python snippets. It avoids MCP execution, requires real local asset inventory checks, and organizes work into rules, workflow, and reusable templates.",
+    "developerName": "iy",
+    "category": "Robotics",
+    "capabilities": [
+      "Code Generation",
+      "Local Files",
+      "Simulation"
+    ],
+    "websiteURL": "",
+    "privacyPolicyURL": "",
+    "termsOfServiceURL": "",
+    "defaultPrompt": [
+      "Create an Isaac Sim Script Editor snippet from this floor plan.",
+      "Audit this Isaac Sim scene script against the asset-healing rules.",
+      "Classify this Isaac Sim request into workflow, rules, and skills."
+    ],
+    "brandColor": "#4F7CAC",
+    "screenshots": []
+  }
+}

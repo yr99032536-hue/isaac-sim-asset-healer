@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+*.usd
+*.usda
+*.usdc
+.DS_Store
