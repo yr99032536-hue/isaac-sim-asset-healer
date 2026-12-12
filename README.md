@@ -17,10 +17,12 @@ Codex plugin for generating safe Isaac Sim 5.1 scene-building Python.
 
 Install or reference this plugin from Codex, then ask it to create or review Isaac Sim scene-generation scripts.
 
-Standalone generated scripts should be run with the Isaac Sim Python interpreter:
+Activate the Isaac Sim Python environment first, or set `ISAAC_PYTHON` to the
+absolute path of its Python executable or `python.sh` wrapper. From the folder
+containing the generated script, run
 
 ```bash
-/home/iy/miniconda3/envs/isaacsim-5.1/bin/python generated_scene.py
+"${ISAAC_PYTHON:-python}" generated_scene.py
 ```
 
 Script Editor snippets can be pasted into Isaac Sim's GUI Script Editor.

@@ -3,7 +3,7 @@
 Isaac Sim 5.1 standalone scene runner.
 
 Run with:
-/home/iy/miniconda3/envs/isaacsim-5.1/bin/python this_file.py
+"${ISAAC_PYTHON:-python}" this_file.py
 """
 
 from isaacsim import SimulationApp

@@ -2,7 +2,7 @@
 
 Source material:
 
-- `/home/iy/Downloads/isaac-asset.md`
+- `isaac-asset.md`
 
 ## Rules
 
