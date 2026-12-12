@@ -77,5 +77,5 @@ Use `FixedCuboid(..., color=np.array(...))` only when the target environment is 
 Run standalone scripts with the Isaac Sim Python executable, for example:
 
 ```bash
-/home/iy/miniconda3/envs/isaacsim-5.1/bin/python /tmp/generated_scene.py
+"${ISAAC_PYTHON:-python}" generated_scene.py
 ```
