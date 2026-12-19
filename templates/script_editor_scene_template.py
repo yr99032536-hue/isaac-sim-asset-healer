@@ -69,15 +69,18 @@ def make_segment(name, start, end, thickness, height, color):
 def make_doorway_wall(name, start, end, gap_center, gap_width, thickness):
     x1, y1 = start
     x2, y2 = end
+    if not (gap_width > 0 and thickness > 0):
+        raise ValueError(f"Door width and wall thickness must be positive: {name}")
     half = gap_width * 0.5
+    lo, hi = sorted((x1, x2) if abs(y1 - y2) < 1e-6 else (y1, y2))
+    if not (lo <= gap_center - half and gap_center + half <= hi):
+        raise ValueError(f"Door opening exceeds the wall: {name}")
     if abs(y1 - y2) < 1e-6:
         y = y1
-        lo, hi = sorted([x1, x2])
         make_segment(f"{name}_A", (lo, y), (gap_center - half, y), thickness, WALL_H, COLOR_WALL)
         make_segment(f"{name}_B", (gap_center + half, y), (hi, y), thickness, WALL_H, COLOR_WALL)
     elif abs(x1 - x2) < 1e-6:
         x = x1
-        lo, hi = sorted([y1, y2])
         make_segment(f"{name}_A", (x, lo), (x, gap_center - half), thickness, WALL_H, COLOR_WALL)
         make_segment(f"{name}_B", (x, gap_center + half), (x, hi), thickness, WALL_H, COLOR_WALL)
     else:
@@ -124,9 +127,20 @@ def frame_camera():
 reset_root()
 
 # Replace these data tables with the extracted floor-plan data.
-floor_slabs = []
-wall_segments = []
-doorways = []
+# README example (metres). Replace these tables for a different plan.
+floor_slabs = [
+    {"name": "Floor", "position": (0, 0, -FLOOR_T / 2), "scale": (8, 5, FLOOR_T)}
+]
+wall_segments = [
+    {"name": "North", "start": (-4, 2.5), "end": (4, 2.5), "thickness": EXT_WALL_T},
+    {"name": "South", "start": (-4, -2.5), "end": (4, -2.5), "thickness": EXT_WALL_T},
+    {"name": "West", "start": (-4, -2.4), "end": (-4, 2.4), "thickness": EXT_WALL_T},
+    {"name": "East", "start": (4, -2.4), "end": (4, 2.4), "thickness": EXT_WALL_T},
+]
+doorways = [
+    {"name": "Divider", "start": (0, -2.4), "end": (0, 2.4),
+     "center": 0.0, "width": 1.2, "thickness": INT_WALL_T}
+]
 windows = []
 furniture = []
 
