@@ -5,14 +5,14 @@
 
 ![출입구를 중심으로 벽을 두 구간으로 나눈 평면도와 Script Editor 및 SimulationApp용 코드 생성 흐름](docs/figures/overview.svg)
 
-## 어떤 결과물을 받을 수 있나요?
+## Isaac Sim 실행 방식
 
-| 작업 환경 | 요청할 결과 | 실행 방법 |
+| 용도 | 생성 파일 | 실행 방법 |
 |---|---|---|
 | Isaac Sim GUI를 이미 열어 둔 경우 | [Script Editor 코드](templates/script_editor_scene_template.py) | 편집기에 생성한 코드를 붙여 넣고 실행 |
 | 같은 장면을 반복해서 생성할 경우 | [독립 실행 스크립트](templates/standalone_simulation_app_template.py) | Isaac Sim Python으로 `SimulationApp` 시작 |
 
-플러그인이 생성한 코드를 사용자가 로컬에서 실행합니다. MCP의 `execute_script` 연결이 없어도 두 방식을 사용할 수 있습니다.
+두 방식 모두 로컬에서 생성한 Python 코드를 직접 실행합니다.
 
 ## 예시 요청
 
@@ -28,7 +28,7 @@ Codex에서 [플러그인 설정](.codex-plugin/plugin.json)을 등록하거나 
 "${ISAAC_PYTHON:-python}" generated_scene.py
 ```
 
-`ISAAC_PYTHON`을 지정하지 않으면 현재 환경의 `python`을 사용합니다. 별도 설치본은 Python 실행 파일이나 `python.sh`의 절대 경로를 지정하세요.
+기본 실행기는 현재 환경의 `python`입니다. 다른 설치본을 사용하려면 `ISAAC_PYTHON`에 Python 실행 파일이나 `python.sh`의 절대 경로를 지정합니다.
 
 ## 기존 장면에 적용하기 전
 
